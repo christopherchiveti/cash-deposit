@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087d57">
+  <title>Simple Deposit</title>
+  <style>
+    :root {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #17231e;
+      background: #eef5f1;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      width: min(100%, 440px);
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e4ebe6;
+      border-radius: 20px;
+      box-shadow: 0 18px 55px rgb(22 53 37 / 9%);
+    }
+
+    .header {
+      padding: 28px 30px 24px;
+      color: #fff;
+      background: #087d57;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 45%);
+      border-radius: 11px;
+      font-size: 20px;
+    }
+
+    h1 { margin: 0; font-size: 25px; letter-spacing: -.03em; }
+    .header p { margin: 8px 0 0; color: #d7eee5; font-size: 14px; line-height: 1.5; }
+
+    form { padding: 26px 30px 30px; }
+
+    .field { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 650; }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 50px;
+      border: 1px solid #d5dfd9;
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    .input-wrap:focus-within {
+      border-color: #087d57;
+      box-shadow: 0 0 0 3px rgb(8 125 87 / 12%);
+    }
+
+    .prefix, .currency {
+      padding: 0 13px;
+      color: #68766e;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .prefix { border-right: 1px solid #e6ebe7; }
+    .currency { border-left: 1px solid #e6ebe7; font-weight: 650; }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 48px;
+      padding: 0 13px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #17231e;
+      font: inherit;
+      font-size: 15px;
+    }
+
+    input::placeholder { color: #9aa69f; }
+    .help { margin: 7px 0 0; color: #758179; font-size: 12px; }
+
+    .notice {
+      display: flex;
+      gap: 11px;
+      margin: 5px 0 22px;
+      padding: 13px;
+      border-radius: 10px;
+      background: #f0f7f3;
+      color: #3c5749;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .notice-icon { flex: 0 0 auto; font-size: 16px; }
+    button {
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: 10px;
+      background: #087d57;
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+
+    button:hover:not(:disabled) { background: #066747; }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:focus-visible { outline: 3px solid #75c9a7; outline-offset: 3px; }
+    button:disabled { cursor: wait; opacity: .7; }
+
+    .status {
+      display: none;
+      margin: 16px 0 0;
+      padding: 12px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status.visible { display: block; }
+    .status.error { background: #fff1ef; color: #9b3024; }
+    .status.success { background: #edf8f1; color: #17653f; }
+
+    .footer {
+      padding: 0 30px 24px;
+      color: #7b8780;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (max-width: 420px) {
+      .header { padding: 24px 22px 21px; }
+      form { padding: 23px 22px 26px; }
+      .footer { padding: 0 22px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">↗</span> SIMPLE DEPOSIT</div>
+      <h1>Make a deposit</h1>
+      <p>Enter your M-Pesa number and the amount you want to deposit.</p>
+    </header>
+
+    <form id="deposit-form">
+      <div class="field">
+        <label for="phone">M-Pesa phone number</label>
+        <div class="input-wrap">
+          <span class="prefix" aria-hidden="true">🇰🇪 +254</span>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                 placeholder="712 345 678" aria-describedby="phone-help" required>
+        </div>
+        <p class="help" id="phone-help">Enter a Kenyan number, for example 0712 345 678.</p>
+      </div>
+
+      <div class="field">
+        <label for="amount">Amount</label>
+        <div class="input-wrap">
+          <input id="amount" name="amount" type="number" inputmode="numeric"
+                 min="1" max="250000" step="1" placeholder="1,000" aria-describedby="amount-help" required>
+          <span class="currency" aria-hidden="true">KES</span>
+        </div>
+        <p class="help" id="amount-help">Enter a whole amount in Kenyan shillings.</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon" aria-hidden="true">🔒</span>
+        <span>For your safety, never share your M-Pesa PIN here. Enter it only in the official prompt on your phone.</span>
+      </div>
+
+      <button id="submit-button" type="submit">Request M-Pesa prompt</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="footer">You will confirm the payment securely on your phone. Never share your M-Pesa PIN.</div>
+  </main>
+
+  <script>
+    const form = document.querySelector("#deposit-form");
+    const phoneInput = document.querySelector("#phone");
+    const amountInput = document.querySelector("#amount");
+    const submitButton = document.querySelector("#submit-button");
+    const statusMessage = document.querySelector("#status");
+
+    function normalizeKenyanPhone(value) {
+      const digits = value.replace(/\D/g, "");
+      if (/^(?:254)?0?[17]\d{8}$/.test(digits)) {
+        const nationalNumber = digits.replace(/^254/, "").replace(/^0/, "");
+        return `254${nationalNumber}`;
+      }
+      return null;
+    }
+
+    function showStatus(message, type) {
+      statusMessage.textContent = message;
+      statusMessage.className = `status visible ${type}`;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      statusMessage.className = "status";
+
+      const phoneNumber = normalizeKenyanPhone(phoneInput.value);
+      const amount = Number(amountInput.value);
+
+      if (!phoneNumber) {
+        phoneInput.setCustomValidity("Enter a valid Kenyan mobile number, such as 0712345678.");
+        phoneInput.reportValidity();
+        phoneInput.setCustomValidity("");
+        return;
+      }
+      if (!Number.isSafeInteger(amount) || amount < 1) {
+        amountInput.setCustomValidity("Enter a whole amount of at least KES 1.");
+        amountInput.reportValidity();
+        amountInput.setCustomValidity("");
+        return;
+      }
+      if (location.protocol === "file:") {
+        showStatus("This page is opened as a local file, so it cannot send a prompt. Deploy the app with the Daraja server configured, then open its HTTPS address.", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending request...";
+      try {
+        const response = await fetch("/api/stk-push", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phoneNumber, amount })
+        });
+        const result = await response.json().catch(() => null);
+        if (!response.ok) {
+          throw new Error(result?.message || "Could not send the payment request. Please try again.");
+        }
+        showStatus(result?.message || "Prompt requested. Check your phone and follow the M-Pesa instructions.", "success");
+      } catch (error) {
+        showStatus(
+          error instanceof TypeError
+            ? "Could not reach the payment service. Open this page from the running app server and try again."
+            : error.message,
+          "error"
+        );
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Request M-Pesa prompt";
+      }
+    });
+
+    phoneInput.addEventListener("input", () => phoneInput.setCustomValidity(""));
+    amountInput.addEventListener("input", () => amountInput.setCustomValidity(""));
+  </script>
+</body>
+</html>
